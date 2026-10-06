@@ -5,11 +5,11 @@ namespace SearchService.Enderecos
 
     public class Local
     {
-        public string Id { get; set; }
-        public string nome { get; set; }
-        public int capacidade { get; set; }
-        public Endereco endereco { get; set; }
-        public Assento assento { get; set; }    
+        public string? Id { get; set; }
+        public string? nome { get; set; }
+        public int? capacidade { get; set; }
+        public Endereco? endereco { get; set; }
+        public Assento? assento { get; set; }    
 
         public Local() { }
 
@@ -24,7 +24,7 @@ namespace SearchService.Enderecos
 
     public class LocalDto
     {
-        public string Id { get; set; }
+        public string? Id { get; set; }
         public string Nome { get; set; } = string.Empty;
         public int Capacidade { get; set; }
         public string Logradouro { get; set; } = string.Empty;

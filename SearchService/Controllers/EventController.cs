@@ -12,9 +12,9 @@ namespace SearchService.Controllers
     {
 
         [HttpGet("{event_id}")]
-        public string GetEvent(int event_id)
+        public async Task<string> GetEvent(int event_id)
         {
-            return PostgreDB.GetEventoById(event_id);
+            return await PostgreDB.GetEventoById(event_id);
         }
 
         [HttpGet("search")]
@@ -24,9 +24,9 @@ namespace SearchService.Controllers
         }
 
         [HttpGet]
-        public string GetEvents()
+        public async Task<string> GetEvents()
         {
-            return PostgreDB.GetEventos();
+            return await PostgreDB.GetEventos();
         }
     }
 }

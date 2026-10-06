@@ -12,7 +12,14 @@ namespace EventService.Controllers
         [HttpPost]
         public async Task<string> GerarIngresso([FromBody] Ticket ticket)
         {
-            await RedisDB.GerarIngresso(ticket);
+            try
+            {
+                await RedisDB.GerarIngresso(ticket);
+            }
+            catch(Exception ex)
+            {
+                return ex.ToString();
+            }
 
             return "Ticket Gerado.";
         }

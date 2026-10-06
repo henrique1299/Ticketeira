@@ -4,14 +4,12 @@
     {
 
         public string Id;
-        public string Codigo;
-        public string Setor;
+        public string assento;
 
-        public Assento(string Id, string Codigo, string Setor)
+        public Assento(string Id, string assento)
         {
             this.Id = Id;
-            this.Codigo = Codigo;
-            this.Setor = Setor;
+            this.assento = assento;
         }
     }
 }

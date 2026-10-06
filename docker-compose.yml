@@ -1,5 +1,7 @@
 # sudo systemctl start docker
 # docker exec -it elasticsearch bin/elasticsearch-reset-password -u kibana_system -i pF*vitEA0z*xZ-ENF91a
+# docker exec -it redis_cache redis-cli
+# docker exec -it ticketeira-postgres-1 psql -U postgres -d ticketeira_db -c "SELECT * FROM ingressos LIMIT 5;"
 
 services:
   Gateway:

@@ -59,24 +59,23 @@ create table ingressos(
 	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	data date not null,
 	cliente bigint references clientes(id),
-	codigo varchar(50),
-	setor varchar(50),
+	assento varchar(50) UNIQUE,
 	evento bigint references eventos(id)	
 );
 
 
 
 CREATE TABLE evento_artista (
-    evento_id INT PRIMARY KEY,
+    evento_id varchar(50) PRIMARY KEY,
     evento_nome VARCHAR(255) NOT NULL,
     evento_descricao TEXT,
     evento_data TIMESTAMP,
     
-    artista_id INT NOT NULL,
+    artista_id varchar(50) NOT NULL,
     artista_nome VARCHAR(255) NOT NULL,
     artista_descricao TEXT,
     
-    local_id INT NOT NULL,
+    local_id varchar(50) NOT NULL,
     local_nome VARCHAR(255) NOT NULL,
     local_capacidade INT,
     local_logradouro VARCHAR(255),
@@ -107,14 +106,14 @@ BEGIN
         local_logradouro, local_numero, local_cidade, local_uf, local_pais, local_cep
     )
     SELECT 
-        s.id, s.nome, s.descricao, s.data,
+        e.id, se.nome, e.descricao, e.data,
         a.id, a.nome, a.descricao,
-        l.id, l.nome, l.capacidade, 
+        l.local_id, l.nome, l.capacidade, 
         l.logradouro, l.numero, l.cidade, l.uf, l.pais, l.cep
-    FROM eventos s
-    INNER JOIN "artistas" a ON s.artista = a.id
-    INNER JOIN "locais" l ON s.local = l.id
-    WHERE s.id = NEW.id
+    FROM eventos e
+    INNER JOIN "artistas" a ON e.artista = a.id
+    INNER JOIN "locais" l ON e.local = l.id
+    WHERE e.id = NEW.id
     ON CONFLICT (evento_id) DO UPDATE SET
         evento_nome = EXCLUDED.evento_nome,
         evento_descricao = EXCLUDED.evento_descricao,

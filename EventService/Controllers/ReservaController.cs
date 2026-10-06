@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using EventService.Eventos;
 using EventService.Enderecos;
 using EventService.BancoDeDados;
+using System.Text.Json;
 
 namespace EventService.Controllers
 {
@@ -35,7 +36,7 @@ namespace EventService.Controllers
 
                 await RedisDB.ReservarIngresso(reserva_json, key);
             }
-            return "";
+            return JsonSerializer.Serialize(reserva);
         }
 
     }

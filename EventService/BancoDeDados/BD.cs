@@ -6,7 +6,6 @@ using StackExchange.Redis;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading.Tasks;
-using System.Threading.Tasks;
 using EventService.Clientes;
 
 namespace EventService.BancoDeDados
@@ -40,7 +39,7 @@ namespace EventService.BancoDeDados
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             };
 
-            await dbRedis.StringSetAsync(key, JsonSerializer.Serialize(reserva_json, options), TimeSpan.FromMinutes(10));
+            await dbRedis.StringSetAsync(key, JsonSerializer.Serialize(reserva_json, options), TimeSpan.FromMinutes(5));
             
             return false;
         }
@@ -82,8 +81,8 @@ namespace EventService.BancoDeDados
             using var connection = connect();
 
             string sql = @"
-                INSERT INTO ingressos(data, cliente, codigo, setor, evento) 
-                VALUES(@data, @cliente_id, @codigo, @setor, @evento_id)
+                INSERT INTO ingressos(data, cliente, assento, evento) 
+                VALUES(@data, @cliente_id, @assento, @evento_id)
             ";
 
             var resultado = await connection.ExecuteAsync(sql, ticket);
@@ -92,3 +91,5 @@ namespace EventService.BancoDeDados
         }
     }
 }
+
+

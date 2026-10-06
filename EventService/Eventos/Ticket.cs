@@ -6,13 +6,12 @@ namespace EventService.Eventos
     {
         public DateTime data { get; set; }
 
-        public string cliente_id { get; set; }
+        public int cliente_id { get; set; }
 
-        public string codigo { get; set; }
+        public string assento { get; set; }
 
-        public string setor { get; set; }
 
-        public string evento_id { get; set; }
+        public int evento_id { get; set; }
 
     }
 
