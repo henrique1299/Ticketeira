@@ -1,5 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using EventService.Enderecos;
+using Npgsql.Replication;
 
 namespace EventService.Eventos
 {
@@ -23,7 +24,7 @@ namespace EventService.Eventos
     }
     public class EventoDto
     {
-        public string Id { get; set; }
+        public string? Id { get; set; }
         public string Nome { get; set; } = string.Empty;
         public string Descricao { get; set; } = string.Empty;
         public DateTime Data { get; set; }

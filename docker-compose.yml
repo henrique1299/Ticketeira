@@ -1,7 +1,4 @@
-# sudo systemctl start docker
-# docker exec -it elasticsearch bin/elasticsearch-reset-password -u kibana_system -i pF*vitEA0z*xZ-ENF91a
-# docker exec -it redis_cache redis-cli
-# docker exec -it ticketeira-postgres-1 psql -U postgres -d ticketeira_db -c "SELECT * FROM ingressos LIMIT 5;"
+
 
 services:
   Gateway:
@@ -79,7 +76,7 @@ services:
     command: ["redis-server", "--appendonly", "yes"]
 
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.0.0
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
     container_name: elasticsearch
     environment:
       - node.name=elasticsearch
@@ -178,7 +175,21 @@ services:
     entrypoint: ["/bin/sh", "/scripts/init.sh"]
     networks:
       - rede-interna
-      
+
+  front-vue:
+    build: ./Ticketeira-Front
+    ports:
+      - "5173:5173"  
+    volumes:
+      - ./Ticketeira-Front:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      - Gateway
+    networks:
+      - rede-interna
+
 volumes:
   pgdata:
   redisdata:

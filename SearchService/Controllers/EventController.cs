@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SearchService.Eventos;
 using SearchService.Enderecos;
 using SearchService.BancoDeDados;
+using System.Net.Mime;
 
 namespace SearchService.Controllers
 {
@@ -12,21 +13,24 @@ namespace SearchService.Controllers
     {
 
         [HttpGet("{event_id}")]
-        public async Task<string> GetEvent(int event_id)
+        public async Task<IActionResult> GetEvent(int event_id)
         {
-            return await PostgreDB.GetEventoById(event_id);
+            string response = await PostgreDB.GetEventoById(event_id);
+            return Content(response, "application/json");
         }
 
         [HttpGet("search")]
-        public async Task<string> GetEventByName([FromQuery] string? keyword, [FromQuery] string? start_date, [FromQuery] string? end_date)
+        public async Task<IActionResult> GetEventByName([FromQuery] string? keyword, [FromQuery] string? start_date, [FromQuery] string? end_date)
         {
-            return await PostgreDB.GetEventoByName(keyword);
+            string response = await PostgreDB.GetEventoByName(keyword);
+            return Content(response, "application/json");
         }
 
         [HttpGet]
-        public async Task<string> GetEvents()
+        public async Task<IActionResult> GetEvents()
         {
-            return await PostgreDB.GetEventos();
+            string response = await PostgreDB.GetEventos();
+            return Content(response, "application/json");
         }
     }
 }

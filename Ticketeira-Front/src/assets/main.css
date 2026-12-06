@@ -1,0 +1,27 @@
+@import './base.css';
+
+body,
+#app {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #0b0d14;
+}
+
+
+.ticketeira-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #0b0d14;
+  color: #f4f6fb;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.lista-eventos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+}

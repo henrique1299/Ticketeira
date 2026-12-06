@@ -9,7 +9,7 @@ namespace EventService.Enderecos
         private string nome;
         private int capacidade;
         private Endereco endereco;
-        private Assento assento;
+        private Assento? assento;
 
         public Local(string Id, string nome, Endereco endereco, int capacidade)
         {
@@ -22,9 +22,9 @@ namespace EventService.Enderecos
 
     public class LocalDto
     {
-        public string Id { get; set; }
+        public string? Id { get; set; }
         public string Nome { get; set; } = string.Empty;
-        public string Capacidade { get; set; }
+        public string? Capacidade { get; set; }
         public string Logradouro { get; set; } = string.Empty;
         public string Numero { get; set; } = string.Empty;
         public string Cidade { get; set; } = string.Empty;

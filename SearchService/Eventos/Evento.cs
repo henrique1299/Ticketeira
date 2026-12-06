@@ -34,11 +34,53 @@ namespace SearchService.Eventos
 
     public class EventoDocument
     {
-        [JsonPropertyName("after")]
-        public EventoAfter After { get; set; }
+        [JsonPropertyName("evento_id")]
+        public string? EventoId { get; set; }
 
-        [JsonPropertyName("op")]
-        public string Op { get; set; }
+        [JsonPropertyName("evento_nome")]
+        public string? EventoNome { get; set; }
+
+        [JsonPropertyName("evento_descricao")]
+        public string? EventoDescricao { get; set; }
+
+        [JsonPropertyName("evento_data")]
+        public long? EventoData { get; set; }
+
+        [JsonPropertyName("artista_id")]
+        public string? ArtistaId { get; set; }
+
+        [JsonPropertyName("artista_nome")]
+        public string? ArtistaNome { get; set; }
+
+        [JsonPropertyName("artista_descricao")]
+        public string? ArtistaDescricao { get; set; }
+
+        [JsonPropertyName("local_id")]
+        public string? LocalId { get; set; }
+
+        [JsonPropertyName("local_nome")]
+        public string? LocalNome { get; set; }
+
+        [JsonPropertyName("local_capacidade")]
+        public int? LocalCapacidade { get; set; }
+
+        [JsonPropertyName("local_logradouro")]
+        public string? LocalLogradouro { get; set; }
+
+        [JsonPropertyName("local_numero")]
+        public string? LocalNumero { get; set; }
+
+        [JsonPropertyName("local_cidade")]
+        public string? LocalCidade { get; set; }
+
+        [JsonPropertyName("local_uf")]
+        public string? LocalUf { get; set; }
+
+        [JsonPropertyName("local_pais")]
+        public string? LocalPais { get; set; }
+
+        [JsonPropertyName("local_cep")]
+        public string? LocalCep { get; set; }
     }
 
     public class EventoAfter

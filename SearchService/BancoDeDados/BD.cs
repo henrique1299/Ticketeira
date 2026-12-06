@@ -7,6 +7,7 @@ using SearchService.Enderecos;
 using SearchService.Eventos;
 using StackExchange.Redis;
 using System.Collections.Generic;
+using System.Net.Mime;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Threading.Tasks;
@@ -20,7 +21,7 @@ namespace SearchService.BancoDeDados
         private static ElasticsearchClientSettings settings = new ElasticsearchClientSettings(new Uri("http://elasticsearch:9200"))
             .Authentication(new BasicAuthentication("elastic", "pF*vitEA0z*xZ-ENF91a"))
             .ServerCertificateValidationCallback((sender, cert, chain, errors) => true)
-            .DefaultIndex("dbserver1.public.eventos_com_artistas");
+            .DefaultIndex("ticketeira_public_evento_artista");
 
         private static NpgsqlConnection connect() => new NpgsqlConnection(_connectionString);
 
@@ -116,27 +117,25 @@ namespace SearchService.BancoDeDados
             var client = new ElasticsearchClient(settings);
 
             var response = await client.SearchAsync<EventoDocument>(s => s
-                .Indices("dbserver1.public.eventos_com_artistas")
+                .Indices("ticketeira_public_evento_artista")
                 .From(pagina * tamanho)
                 .Size(tamanho)
                 .Query(q => q
                     .QueryString(qs => qs
-                        .Query($"*{keyword}*")
-                        .Fields(new[] {
-                            "after.nomeevento",
-                            "after.nomeartista",
-                            "after.descricaoevento",
-                            "after.descricaoartista"
+                        .Query(string.IsNullOrWhiteSpace(keyword) ? "*" : $"*{keyword}*")
+                        .Fields(new[]
+                        {
+                            "evento_nome",
+                            "artista_nome",
+                            "evento_descricao",
+                            "artista_descricao"
                         })
                     )
                 )
             );
 
-            if (!response.IsValidResponse)
-                return "";
-
-            if (response.Hits.Count() == 0)
-                return "";
+            if (!response.IsValidResponse || !response.Hits.Any())
+                return "[]";
 
             var options = new JsonSerializerOptions
             {
@@ -144,60 +143,35 @@ namespace SearchService.BancoDeDados
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             };
 
-            string jsonString = JsonSerializer.Serialize(response.Hits.First().Source, options);
-
-            return jsonString;
+            var resultados = response.Hits.Select(h => h.Source).ToList();
+            return JsonSerializer.Serialize(resultados, options);
 
         }
 
-        public static async Task<string> GetEventos()
+        public static async Task<string> GetEventos(int pagina = 0, int tamanho = 10)
         {
-            using var connection = connect();
+            var client = new ElasticsearchClient(settings);
 
-            string sql = @"
-                SELECT 
-                    eventos.id AS Id, 
-                    eventos.nome AS Nome, 
-                    eventos.descricao AS Descricao, 
-                    TO_CHAR(eventos.data, 'YYYY-MM-DD') AS Data,
-                    artista.id AS Id,
-                    artista.nome AS Nome, 
-                    artista.descricao AS Descricao,
-                    local.id AS Id,
-                    local.nome AS Nome, 
-                    local.cidade AS Cidade
-                FROM eventos eventos
-                INNER JOIN Artistas artista ON eventos.artista = artista.id
-                INNER JOIN Locais local ON eventos.local = local.id
-            ";
-
-            var resultado = await connection.QueryAsync<EventoDto, ArtistaDto, LocalDto, Evento>(
-                sql,
-                (eventoDto, artistaDto, localDto) =>
-                {
-                    return new Evento(
-                        eventoDto.Id,
-                        eventoDto.Nome,
-                        eventoDto.Descricao,
-                        eventoDto.Data,
-                        new Artista(artistaDto.Nome, artistaDto.Descricao),
-                        new Local(
-                            localDto.Id,
-                            localDto.Nome,
-                            new Endereco(
-                                localDto.Logradouro,
-                                localDto.Numero,
-                                localDto.Cidade,
-                                localDto.Estado,
-                                localDto.Pais,
-                                new CEP(localDto.Cep)
-                            ),
-                            localDto.Capacidade
-                        )
-                    );
-                },
-                splitOn: "Id,Id"
+            var response = await client.SearchAsync<EventoDocument>(s => s
+                .Indices("ticketeira_public_evento_artista")
+                .From(pagina * tamanho)
+                .Size(tamanho)
+                .Query(q => q
+                    .QueryString(qs => qs
+                        .Query("*")
+                        .Fields(new[]
+                        {
+                            "evento_nome",
+                            "artista_nome",
+                            "evento_descricao",
+                            "artista_descricao"
+                        })
+                    )
+                )
             );
+
+            if (!response.IsValidResponse || !response.Hits.Any())
+                return "[]";
 
             var options = new JsonSerializerOptions
             {
@@ -205,9 +179,8 @@ namespace SearchService.BancoDeDados
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             };
 
-            string jsonString = JsonSerializer.Serialize(resultado, options);
-
-            return jsonString;
+            var resultados = response.Hits.Select(h => h.Source).ToList();
+            return JsonSerializer.Serialize(resultados, options);
         }
     
     }
