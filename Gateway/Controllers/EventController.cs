@@ -22,7 +22,7 @@ namespace Gateway.Controllers
 
             string jsonResponse = await response.Content.ReadAsStringAsync();
 
-            return Ok(new { Mensagem = jsonResponse });
+            return Ok(jsonResponse);
         }
 
         [HttpPost]
@@ -39,7 +39,7 @@ namespace Gateway.Controllers
 
             string jsonResponse = await response.Content.ReadAsStringAsync();
         
-            return Ok(new { Mensagem = jsonResponse });
+            return Ok(jsonResponse);
         }
 
         [HttpPut("{event_id}")]
@@ -52,7 +52,7 @@ namespace Gateway.Controllers
             HttpResponseMessage response = await client.PutAsync(url, jsonContent);
             response.EnsureSuccessStatusCode();
             string jsonResponse = await response.Content.ReadAsStringAsync();
-            return Ok(new { Mensagem = jsonResponse });
+            return Ok(jsonResponse);
         }
 
         [HttpDelete("{event_id}")]
@@ -65,7 +65,7 @@ namespace Gateway.Controllers
 
             string jsonResponse = await response.Content.ReadAsStringAsync();
 
-            return Ok(new { Mensagem = jsonResponse });
+            return Ok(jsonResponse);
         }
     }
 }

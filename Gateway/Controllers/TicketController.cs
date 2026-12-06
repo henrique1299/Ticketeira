@@ -19,7 +19,7 @@ namespace Gateway.Controllers
 
             string jsonResponse = await response.Content.ReadAsStringAsync();
 
-            return Ok(new { Mensagem = jsonResponse });
+            return Ok(jsonResponse);
         }
     }
 }

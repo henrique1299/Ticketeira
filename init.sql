@@ -106,9 +106,9 @@ BEGIN
         local_logradouro, local_numero, local_cidade, local_uf, local_pais, local_cep
     )
     SELECT 
-        e.id, se.nome, e.descricao, e.data,
+        e.id, e.nome, e.descricao, e.data,
         a.id, a.nome, a.descricao,
-        l.local_id, l.nome, l.capacidade, 
+        l.id, l.nome, l.capacidade, 
         l.logradouro, l.numero, l.cidade, l.uf, l.pais, l.cep
     FROM eventos e
     INNER JOIN "artistas" a ON e.artista = a.id
@@ -226,16 +226,16 @@ INSERT INTO clientes (nome, usuario, senha, email, telefone, logradouro, bairro,
 ('Fernanda Rocha', 'fernandarocha', '$2a$12$i3C...hash5', 'f.rocha@email.com', '11965432109', 'Rua Augusta, 2100', 'Consolação', 'São Paulo', 'SP', 'Brasil', '01412-000');
 
 -- Inserções na tabela Ingresso
-INSERT INTO ingressos (data, cliente, codigo, setor, evento) VALUES
-('2026-09-15', 1, 'ING-2026-TRN-001', 'Pista Premium', 1),
-('2026-09-15', 2, 'ING-2026-TRN-002', 'Cadeira Inferior', 1),
-('2026-10-02', 4, 'ING-2026-MTL-003', 'Pista', 2),
-('2026-10-20', 2, 'ING-2026-IBA-004', 'Pista Geral', 3),
-('2026-10-20', 3, 'ING-2026-IBA-005', 'Mezanino', 3),
-('2026-11-10', 3, 'ING-2026-ACU-006', 'Plateia Central', 4),
-('2026-11-10', 5, 'ING-2026-ACU-007', 'Camarote', 4),
-('2026-12-05', 1, 'ING-2026-PSC-008', 'Pista', 5),
-('2026-12-05', 5, 'ING-2026-PSC-009', 'Área VIP', 5);
+INSERT INTO ingressos (data, cliente, assento, evento) VALUES
+('2026-09-15', 1, 'ING-2026-TRN-001', 1),
+('2026-09-15', 2, 'ING-2026-TRN-002', 1),
+('2026-10-02', 4, 'ING-2026-MTL-003', 2),
+('2026-10-20', 2, 'ING-2026-IBA-004', 3),
+('2026-10-20', 3, 'ING-2026-IBA-005', 3),
+('2026-11-10', 3, 'ING-2026-ACU-006', 4),
+('2026-11-10', 5, 'ING-2026-ACU-007', 4),
+('2026-12-05', 1, 'ING-2026-PSC-008', 5),
+('2026-12-05', 5, 'ING-2026-PSC-009', 5);
 
 
 

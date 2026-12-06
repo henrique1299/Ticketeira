@@ -7,11 +7,11 @@ namespace EventService.Eventos
 {
     public class Ingresso
     {
-        public DateTime data_reserva;
-        public Cliente cliente;
-        public Assento assento;
-        public Evento evento;
-        public Pagamento pagamento;
+        public DateTime? data_reserva;
+        public Cliente? cliente;
+        public Assento? assento;
+        public Evento? evento;
+        public Pagamento? pagamento;
 
         public Ingresso()
         {
